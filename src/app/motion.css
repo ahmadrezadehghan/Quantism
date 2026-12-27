@@ -1,0 +1,54 @@
+@keyframes enter {
+  from { opacity: 0; transform: translate3d(0,20px,0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes emerge {
+  from { opacity: 0; transform: translate3d(0,12px,0) scale(.965); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes shimmer { from { background-position: 0% 50%; } to { background-position: 99% 50%; } }
+@keyframes drift { from { transform: translate3d(0,-4px,0); } to { transform: translate3d(2px,5px,0); } }
+@keyframes halo { 0% { opacity: .7; transform: scale(.75); } 85%,100% { opacity: 0; transform: scale(2.4); } }
+@keyframes sink { to { transform: translateY(8%); } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes bob { 0%,55%,100% { transform: translateY(0); } 25% { transform: translateY(3px); } }
+
+@media (prefers-reduced-motion:no-preference) {
+  .enter, .mast { animation: enter .8s var(--ease) backwards; }
+  .mast { animation-duration: .6s; }
+  .role { animation-delay: .06s; }
+  .first-name { animation-delay: .115s; }
+  .last-name { animation: enter .82s .17s var(--ease) backwards, shimmer 8s 1s ease-in-out alternate 2; }
+  .hero-summary { animation-delay: .25s; }
+  .hero-actions { animation-delay: .31s; }
+  .hero-foot { animation-delay: .42s; }
+  .portrait-art { animation: emerge .95s .1s var(--ease) backwards; }
+  .satellite { animation: emerge .7s .4s var(--ease) backwards; }
+  .satellite-quantum { animation-delay: .29s; }
+  .satellite-genomics { animation-delay: .36s; }
+  .bead-one, .bead-two { animation: drift 4s -2s ease-in-out infinite alternate; }
+  .signal::after { animation: halo 2.85s .75s ease-out 3; }
+  .scroll-icon svg { animation: bob 3s 1.5s ease-in-out 3; }
+  .project-dialog[open] { animation: emerge .32s var(--ease); }
+  .project-dialog[open]::backdrop { animation: fade .32s var(--ease); }
+  #papers-list ul, details[open] > :not(summary) { animation: enter .4s var(--ease) backwards; }
+  [data-reveal]:not(.awaiting) { animation: enter .68s var(--ease) backwards; }
+  [data-reveal].awaiting:not(:focus-within) { opacity: 0; transform: translateY(20px); }
+  .section-gap > [data-reveal]:nth-child(3n+2) { animation-delay: .055s; }
+  .section-gap > [data-reveal]:nth-child(3n+3) { animation-delay: .11s; }
+  @supports (animation-timeline: view()) {
+    @media (min-width: 900px) {
+      .hero { view-timeline: --hero block; }
+      .tide { animation: sink linear both; animation-timeline: --hero; animation-range: exit 0% exit 90%; }
+    }
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .action:hover, .illuminate:hover, .mini-link:hover, .orbit-link:hover { transform: none; }
+}
+@media (forced-colors:active) {
+  .first-name, .last-name { color: CanvasText; }
+  .nav-link[aria-current], .filters button[aria-pressed=true] { outline: 2px solid Highlight; }
+}
