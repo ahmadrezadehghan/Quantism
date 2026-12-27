@@ -14,6 +14,7 @@ export function profileMetadata(lang: "en" | "fa"): Metadata {
     : "Ahmad Dehghan (Seyed Ahmadreza Dehghanian) is a software engineer and machine learning researcher in Shiraz. Explore his projects, publications and résumé.";
   const images = [{ url: "/ahmad.jpg", alt: fa ? persianName : profile.name }];
   return {
+    verification: { google: "6nUMkP0zZ_EoNpaJgD46m4KwA_lxcoZ2uveVgEPw4m0" },
     metadataBase: new URL(profile.site),
     title, description,
     authors: [{ name: fa ? persianName : profile.academicName }],
