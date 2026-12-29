@@ -14,7 +14,7 @@ const items = [
 export default function ProfileLinks({ compact = false }: { compact?: boolean }) {
   return (
     <ul aria-label="شبکه‌های اجتماعی و علمی" className={compact ? "social-dock" : "profile-grid"}>
-      {items.slice(0, compact ? 6 : items.length).map(({ Icon, name, url }) => (
+      {items.slice(0, compact ? 4 : items.length).map(({ Icon, name, url }) => (
         <li key={name}>
           <a data-cursor-label="ببینید" href={url} target="_blank" rel="noopener noreferrer"
             aria-label={`${name} (در زبانهٔ جدید باز می‌شود)`} title={name}

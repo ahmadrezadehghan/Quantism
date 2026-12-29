@@ -2,7 +2,11 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { profileMetadata } from "@/data/seo";
 import "../globals.css";
+import "../hero.css";
+import "../sections.css";
 import "../motion.css";
+import "../footer.css";
+import "../reference-style.css";
 import "./persian.css";
 
 const sahel = localFont({
@@ -15,7 +19,7 @@ const sahel = localFont({
 });
 
 export const metadata: Metadata = profileMetadata("fa");
-export const viewport: Viewport = { width: 1120, initialScale: undefined, themeColor: "#EBE8FC" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#EBE8FC" };
 
 export default function PersianLayout({ children }: { children: React.ReactNode }) {
   return (
