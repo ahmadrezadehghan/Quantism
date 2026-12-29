@@ -133,3 +133,47 @@ body { color:var(--ink); }
   .nav-meta { font-size:9px; }
   .hero-foot { gap:6px; }
 }
+
+/* Persian spectrum */
+:root:lang(fa) {
+  --accent:#6335bc;
+  --aqua:#51e3d6;
+  --coral:#ff8075;
+  --spectrum:linear-gradient(112deg,#bb9bff 4%,#e4b7ff 45%,#ffa79e);
+}
+.hero {
+  background:radial-gradient(ellipse at 86% 28%,#e6d8ff99,transparent 46%),
+    radial-gradient(ellipse at 12% 66%,#b5f7f588,transparent 48%),
+    linear-gradient(#faf9ff,#f3f1fe);
+}
+.hero .flow { --silk-a:#9456ff;--silk-b:#28cdde;--silk-c:#ff7299;opacity:.86; }
+.hero-title-muted {
+  width:fit-content;
+  background:linear-gradient(105deg,#b92b79,#7331c9 46%,#344bc3);
+  background-clip:text;
+  color:transparent;
+}
+.signal,.hero-promise::before { background:var(--coral); }
+.hero-caption-dot { background:#009d96; }
+.nav-contact,.hero-actions .primary,.resume .primary,.faq-contact { background:var(--spectrum); }
+.hero-actions .secondary,.paper-arrow,.research-project-panel .project-plus { background:#bdf5f1;border-color:#94e6e2; }
+.visual-statement {
+  background:linear-gradient(112deg,#63e3e1,#b19cd7 36%,#ddd5f3 66%,#ffd1d6);
+}
+.visual-statement::after { background:radial-gradient(ellipse at 18% 46%,#39247c 2%,#5636c5a6 18%,transparent 44%); }
+.visual-orbit i:first-child,.process-core { background:var(--aqua); }
+.visual-orbit i:last-child { background:var(--coral); }
+.visual-orbit-mark path:last-child { fill:#bcadff; }
+.process-card-1 { --tone:#6636b2;--tint:#eee6ff; }
+.process-card-2 { --tone:#007471;--tint:#defaf7; }
+.process-card-3 { --tone:#b73556;--tint:#ffe5ed; }
+.process-card-4 { --tone:#3756bb;--tint:#e1edff; }
+.process-card { background:linear-gradient(145deg,var(--tint),white 84%); }
+.process-card-top svg,.process-card-arrow { color:var(--tone); }
+.process-card-top span { color:var(--tone);opacity:.36; }
+.ahmad-footer .af-particle-layer i.af-particle-accent:nth-child(odd) { background:var(--aqua); }
+.ahmad-footer .af-marquee { background:linear-gradient(110deg,#8fe7ed,#c0afe2 44%,#ffb3cb); }
+.ahmad-footer .af-marquee-item { background:linear-gradient(90deg,#423475,#60379b,#251c36);background-clip:text; }
+@media (forced-colors:active) {
+  .hero-title-muted,.ahmad-footer .af-marquee-item { color:CanvasText; }
+}

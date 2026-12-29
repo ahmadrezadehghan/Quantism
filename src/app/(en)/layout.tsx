@@ -18,7 +18,8 @@ import { profileMetadata } from "@/data/seo";
 
 export const metadata: Metadata = profileMetadata("en");
 
-export const viewport: Viewport = { themeColor: "#F8FAF9" };
+// Let mobile browsers fit the desktop canvas and retain pinch zoom.
+export const viewport: Viewport = { width: 1200, initialScale: undefined, themeColor: "#F8FAF9" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

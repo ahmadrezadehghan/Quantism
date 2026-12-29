@@ -19,7 +19,8 @@ const sahel = localFont({
 });
 
 export const metadata: Metadata = profileMetadata("fa");
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#EBE8FC" };
+// Let mobile browsers fit the desktop canvas and retain pinch zoom.
+export const viewport: Viewport = { width: 1200, initialScale: undefined, themeColor: "#EBE8FC" };
 
 export default function PersianLayout({ children }: { children: React.ReactNode }) {
   return (
