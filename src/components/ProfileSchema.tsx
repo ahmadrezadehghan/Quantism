@@ -10,13 +10,13 @@ export default function ProfileSchema({ lang }: { lang: "en" | "fa" }) {
     mainEntity: {
       "@type": "Person",
       "@id": profile.site + "/#person",
-      name: profile.academicName,
+      name: lang === "fa" ? persianName : profile.academicName,
       givenName: "Seyed Ahmadreza",
       familyName: "Dehghanian",
       alternateName: [
         profile.name, "Ahmadreza Dehghan", "Ahmadreza Dehghanian", "Ahmad Dehghanian",
         "Seyed Ahmad Dehghanian", "Seyed Ahmad Reza Dehghanian", "Ahmad Dehghanain",
-        persianName, "سید احمد رضا دهقانیان", "احمدرضا دهقانیان", "احمد دهقانیان",
+        lang === "fa" ? profile.academicName : persianName, "سید احمد رضا دهقانیان", "احمدرضا دهقانیان", "احمد دهقانیان",
         "احمد دهقان", "احمدرضا دهقان", "احمد رضا دهقان", "سید احمد دهقان",
       ],
       url: profile.site,
