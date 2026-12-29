@@ -1,3 +1,4 @@
+import Flow from "./Flow";
 import Image from "next/image";
 import { ArrowDown, ArrowDownRight, FileText, MapPin } from "lucide-react";
 import ProfileLinks from "./ProfileLinks";
@@ -27,6 +28,7 @@ export default function Hero() {
     <section id="top" aria-labelledby="name" className="hero relative isolate">
       <div className="hero-grid-texture" aria-hidden="true" />
       <CharacterField />
+      <Flow />
       <IdentityRail hero />
       <div className="shell hero-inner">
         <div className="hero-composition">

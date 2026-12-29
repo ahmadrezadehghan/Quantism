@@ -25,7 +25,7 @@ export function profileMetadata(lang: "en" | "fa"): Metadata {
     alternates: { canonical: languages[lang], languages },
     openGraph: {
       type: "profile", title, description, url: languages[lang], images,
-      siteName: profile.name, locale: fa ? "fa_IR" : "en_US",
+      siteName: fa ? persianName : profile.name, locale: fa ? "fa_IR" : "en_US",
       alternateLocale: fa ? "en_US" : "fa_IR",
     },
     twitter: { card: "summary", title, description, images },
