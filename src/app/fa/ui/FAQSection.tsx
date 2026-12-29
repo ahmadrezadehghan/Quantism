@@ -2,20 +2,17 @@ import { ArrowUpRight, Plus } from "lucide-react";
 import { profile } from "../content";
 
 const faqs = [
-  { q: "در چه زمینه‌هایی کار می‌کنید؟", a: "یادگیری ماشین، محاسبات کوانتومی و بیوانفورماتیک." },
-  { q: "برای همکاری پژوهشی فرصت دارید؟", a: "بله، لطفاً شرح کوتاهی از پروژه را ایمیل کنید." },
-  { q: "برای ساخت نمونهٔ اولیهٔ پژوهشی کمک می‌کنید؟", a: "بله، هدف، داده‌ها و خروجی موردنظرتان را بفرستید." },
-  { q: "کجا زندگی می‌کنید؟", a: "شیراز، ایران." },
-  { q: "مقالات شما را کجا پیدا کنم؟", a: "در بخش پژوهش یا در گوگل اسکالر و ORCID." },
-  { q: "چطور رزومه را دریافت کنم؟", a: "در بخش رزومه، فایل PDF را دانلود کنید." },
+ {q:"برای پیشنهاد همکاری چه اطلاعاتی لازم است؟",a:"خلاصهٔ مسئله، زمان‌بندی و نقش پیشنهادی من را بفرستید. برای داده‌های حساس فقط ساختار داده را توضیح دهید."},
+ {q:"کدام کدها در دسترس‌اند؟",a:<a className="underline" href="https://github.com/ahmadrezadehghan/Gastric_Cancer">کد تحلیل سرطان معده در گیت‌هاب</a>},
+ {q:"برای نگارش مشترک مقاله از کجا شروع کنیم؟",a:"پرسش پژوهش، مرحلهٔ فعلی مقاله و نوع تحلیل موردنیاز را بفرستید تا امکان مشارکت را بررسی کنم."},
+ {q:"چطور به مقالات و ارجاع‌ها دسترسی پیدا کنم؟",a:<a className="underline" href="/fa/publications">فهرست کامل آثار و دانلود BibTeX</a>},
 ];
-
 export default function FAQSection() {
   return (
     <section id="faq" className="faq-section" aria-labelledby="faq-title">
       <div className="shell faq-layout">
         <div className="faq-aside" data-reveal>
-          <p className="kicker">۰۶ / پرسش‌های متداول</p>
+          <p className="kicker">۰۷ / پرسش‌های متداول</p>
           <h2 id="faq-title" className="section-title">پرسشی دارید؟<br /><em>گفت‌وگو کنیم.</em></h2>
           <p className="faq-lead">برای همکاری پژوهشی به من ایمیل بزنید.</p>
           <a data-cursor-label="ببینید" className="faq-contact" href={`mailto:${profile.email}`}><span>ارسال ایمیل</span><ArrowUpRight size={18} /></a>

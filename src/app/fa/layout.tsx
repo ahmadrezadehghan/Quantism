@@ -1,6 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { profileMetadata } from "@/data/seo";
+import "../globals.css";
+import "../hero.css";
+import "../sections.css";
+import "../motion.css";
+import "../footer.css";
+import "../reference-style.css";
 import "./persian.css";
 
 const sahel = localFont({

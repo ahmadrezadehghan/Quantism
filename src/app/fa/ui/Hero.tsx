@@ -1,3 +1,4 @@
+import { cv } from "../catalog";
 import Flow from "@/components/Flow";
 import Image from "next/image";
 import { ArrowDown, ArrowDownRight, FileText, MapPin } from "lucide-react";
@@ -25,7 +26,7 @@ function HeroPortrait() {
 
 export default function Hero() {
   return (
-    <section id="top" aria-labelledby="name" className="hero relative isolate">
+    <section id="top" tabIndex={-1} aria-labelledby="name" className="hero relative isolate">
       <div className="hero-grid-texture" aria-hidden="true" />
       <CharacterField />
       <Flow />
@@ -39,19 +40,21 @@ export default function Hero() {
             </p>
             <h1 id="name">
               <span className="hero-title-muted">سید احمدرضا دهقانیان</span>
+            </h1>
+            <div className="job">
               <span className="hero-title-strong">مهندس نرم‌افزار و</span>
               <span className="hero-title-strong">پژوهشگر هوش مصنوعی،</span>
               <span className="hero-title-strong">کوانتوم و زیست‌پزشکی</span>
-            </h1>
+            </div>
             <p className="hero-summary enter">
-              روی یادگیری ماشین کوانتومی، تحلیل داده‌های سرطان و مدل‌های زبانی کار می‌کنم.
+              برای تحلیل داده‌های سرطان، پاسخ‌گویی به پرسش‌های مالی و شبیه‌سازی مدارهای کوانتومی، مدل و نرم‌افزار می‌سازم.
             </p>
             <div className="hero-actions enter">
               <a data-cursor-label="ببینید" href="#research" data-light className="action primary">
-                پروژه‌ها <ArrowDown size={17} aria-hidden="true" />
+                مشاهدهٔ پروژه‌ها <ArrowDown size={17} aria-hidden="true" />
               </a>
-              <a data-cursor-label="ببینید" href="#resume" data-light className="action secondary">
-                <FileText size={17} aria-hidden="true" /> رزومه <ArrowDownRight size={15} aria-hidden="true" />
+              <a data-cursor-label="ببینید" href={cv} download data-light className="action secondary">
+                <FileText size={17} aria-hidden="true" /> دانلود رزومهٔ فارسی <ArrowDownRight size={15} aria-hidden="true" />
               </a>
             </div>
           </div>

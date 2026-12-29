@@ -122,9 +122,9 @@ export default function Publications({ all = false }: { all?: boolean }) {
   );
   if (order === "old") data.reverse();
   return (
-    <section id="publications">
+    <section id="publications" className="library">
       <div className="wrap">
-        <small>۰۴ / آثار علمی</small>
+        <small>۰۵ / آثار علمی</small>
         <div className="row split">
           {all ? (
             <h1>مقالات و دست‌نوشته‌ها</h1>

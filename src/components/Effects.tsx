@@ -138,7 +138,7 @@ export default function Effects() {
     let nativeZone = false;
     let visible = false;
     let hint = "";
-    let enabled = fine.matches && !reduced.matches;
+    let enabled = document.documentElement.lang !== "fa" && fine.matches && !reduced.matches;
     let cursorFrame = 0;
     let pointerX = 0;
     let pointerY = 0;
@@ -162,7 +162,7 @@ export default function Effects() {
     }
 
     function updateCursorPreference() {
-      enabled = fine.matches && !reduced.matches;
+      enabled = document.documentElement.lang !== "fa" && fine.matches && !reduced.matches;
       resetCursor();
     }
 

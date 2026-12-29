@@ -1,3 +1,4 @@
+import { studies } from "../catalog";
 import { ArrowUpRight, Atom, BrainCircuit, ChartNoAxesCombined, CodeXml, Dna, Orbit } from "lucide-react";
 import { expertise } from "../content";
 
@@ -16,11 +17,11 @@ export default function CoreExpertiseSection() {
           {expertise.map(({ title, description, tools }, i) => {
             const Icon = expertiseIcons[i];
             return (
-            <article className="expertise-row" key={title} data-reveal>
+            <a id={"skill-"+i} href={studies[[1,2,0,0,2,1][i]].path} className="expertise-row" key={title} data-reveal>
               <div className="expertise-index"><span className="expertise-number">{(i + 1).toLocaleString("fa-IR", { minimumIntegerDigits: 2 })}.</span><Icon className="expertise-topic-icon" size={32} strokeWidth={1.45} aria-hidden="true" /></div>
               <div className="expertise-copy"><h3>{title}</h3><p>{description}</p><div className="expertise-tools">{tools.slice(0, 5).join(" · ")}</div></div>
               <ArrowUpRight className="expertise-arrow" size={20} aria-hidden="true" />
-            </article>
+            </a>
             );
           })}
         </div>

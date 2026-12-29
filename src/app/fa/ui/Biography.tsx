@@ -19,7 +19,8 @@ export default function Biography() {
           <h2 className="section-title" id="bio-title">از پرسش پژوهشی تا<br /><em>نرم‌افزار کاربردی</em></h2>
           <div className="prose-copy">
             <p>من احمد دهقان هستم، مهندس نرم‌افزار در شیراز. مقاله‌هایم را با نام <bdi lang="en">Seyed Ahmadreza Dehghanian</bdi> منتشر می‌کنم.</p>
-            <p>در پایان‌نامهٔ ارشد، پاسخ به پرسش‌های مالی را با استفاده از پیام‌های تلگرام بررسی کردم.</p>
+            <p>کوانتیسم را برای معرفی نرم‌افزارها و پژوهش‌هایم ساخته‌ام. از ساخت سامانهٔ پیشنهادگر در کارشناسی به تنظیم مدل‌های زبانی برای پرسش‌های مالی در کارشناسی ارشد رسیدم.</p>
+            <p>در پژوهش‌های انرژی، تولید برق را پیش‌بینی می‌کردیم. اکنون در تحلیل سرطان، ارزیابی مدل‌های بقا با داده‌های ژنی و بالینی برایم اهمیت دارد. برای دکتری به هوش مصنوعی قابل اعتماد در زیست‌پزشکی و محاسبات کوانتومی علاقه دارم.</p>
           </div>
           <Link className="inline-block mt-5 underline underline-offset-4" href="/" hrefLang="en" lang="en" dir="ltr">English portfolio</Link>
           <div className="founder-roles" aria-label="بنیان‌گذار">

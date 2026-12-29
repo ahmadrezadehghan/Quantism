@@ -1,3 +1,4 @@
+import {cv} from "../catalog";
 import VanishingName from "@/components/VanishingName";
 import { ArrowUp, ArrowUpRight, GraduationCap } from "lucide-react";
 import { education, profile, profiles } from "../content";
@@ -12,17 +13,17 @@ const groups: { title: string; links: FooterLink[] }[] = [
   {
     title: "مهندسی",
     links: [
-      { label: "مهندسی نرم‌افزار", href: "#expertise" },
-      { label: "یادگیری ماشین و هوش مصنوعی", href: "#expertise" },
-      { label: "محاسبات علمی", href: "#expertise" },
+      { label: "مهندسی نرم‌افزار", href: "#skill-4" },
+      { label: "یادگیری ماشین و هوش مصنوعی", href: "#skill-1" },
+      { label: "محاسبات علمی", href: "#skill-5" },
     ],
   },
   {
     title: "پژوهش",
     links: [
-      { label: "بیوانفورماتیک", href: "#expertise" },
-      { label: "محاسبات کوانتومی", href: "#expertise" },
-      { label: "علم داده و آمار", href: "#expertise" },
+      { label: "بیوانفورماتیک", href: "#skill-2" },
+      { label: "محاسبات کوانتومی", href: "#skill-0" },
+      { label: "علم داده و آمار", href: "#skill-3" },
     ],
   },
   {
@@ -30,7 +31,7 @@ const groups: { title: string; links: FooterLink[] }[] = [
     links: [
       { label: "تحصیلات و تجربه‌ها", href: "#resume" },
       { label: "مقالات", href: "#publications" },
-      { label: "دریافت رزومه", href: profile.resume, download: true },
+      { label: "دریافت رزومه", href: cv, download: true },
     ],
   },
   {
@@ -96,8 +97,8 @@ export default function Footer() {
 
               <div className="af-credentials">
                 <h3 className="af-label">تحصیلات</h3>
-                {education.map(({ degree }) => (
-                  <a data-cursor-label="ببینید" href="#resume" className="af-degree" key={degree}>
+                {education.map(({ degree }, i) => (
+                  <a data-cursor-label="ببینید" href={"#degree-"+i} className="af-degree" key={degree}>
                     <span className="af-degree-icon"><GraduationCap size={22} strokeWidth={1.3} aria-hidden="true" /></span>
                     <span><strong>{degree}</strong></span>
                     <ArrowUpRight className="af-degree-arrow" size={15} aria-hidden="true" />

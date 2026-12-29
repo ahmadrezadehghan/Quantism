@@ -173,7 +173,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <VanishingName name={profile.academicName.toUpperCase()} />
+      <VanishingName light name={profile.academicName.toUpperCase()} />
     </footer>
   );
 }

@@ -1,3 +1,5 @@
+import { publications } from "../content";
+import { digits } from "../catalog";
 import Mark from "@/components/Mark";
 
 export default function VisualStatement() {
@@ -10,7 +12,7 @@ export default function VisualStatement() {
           <div className="visual-orbit"><i /><i /><i /></div>
           <Mark className="visual-orbit-mark" />
         </div>
-        <p className="visual-note">هدفم ساخت نرم‌افزاری است که آزمایش‌ها را تکرارپذیر کند.</p>
+        <p className="visual-note"><a href="#publications">{digits(publications[0].items.length)} مقالهٔ داوری‌شده · {digits(publications[1].items.length)} اثر همایشی · مشاهدهٔ آثار ←</a></p>
       </div>
     </section>
   );

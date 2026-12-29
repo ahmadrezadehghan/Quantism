@@ -128,7 +128,7 @@ export default function CharacterField() {
       for (const s of entries) {
         const x = s.x * width;
         const y = s.y * height;
-        if (reduced.matches) {
+        if ((reduced.matches || document.documentElement.classList.contains("pause-fa"))) {
           paintSprite(s.base, x, y, .9, .16);
           continue;
         }
@@ -169,12 +169,12 @@ export default function CharacterField() {
     }
 
     function schedule() {
-      if (disposed || !visible || document.hidden || reduced.matches || timer || frame) return;
+      if (disposed || !visible || document.hidden || (reduced.matches || document.documentElement.classList.contains("pause-fa")) || timer || frame) return;
       timer = window.setTimeout(() => {
         timer = 0;
         frame = requestAnimationFrame(now => {
           frame = 0;
-          if (!visible || document.hidden || reduced.matches || disposed) return;
+          if (!visible || document.hidden || (reduced.matches || document.documentElement.classList.contains("pause-fa")) || disposed) return;
           draw(now);
           schedule();
         });
@@ -198,6 +198,7 @@ export default function CharacterField() {
       refresh();
     });
     visibilityObserver.observe(canvas);
+    document.addEventListener("fa-motion", refresh);
     reduced.addEventListener("change", refresh);
     document.addEventListener("visibilitychange", refresh);
     void document.fonts.ready.then(() => {
@@ -209,6 +210,7 @@ export default function CharacterField() {
       stop();
       resizeObserver.disconnect();
       visibilityObserver.disconnect();
+      document.removeEventListener("fa-motion", refresh);
       reduced.removeEventListener("change", refresh);
       document.removeEventListener("visibilitychange", refresh);
       atlas.width = 1;
