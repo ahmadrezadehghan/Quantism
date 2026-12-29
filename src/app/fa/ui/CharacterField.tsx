@@ -4,10 +4,10 @@ import { useEffect, useRef } from "react";
 
 const glyphs = ["+", "=", "*", "#", "%", "@", "e", "∴", "·", ":", "x", "−", "∽"];
 const palettes = [
-  ["#aeb3b5", "#656b6e"],
-  ["#c6cbcd", "#747a7d"],
-  ["#DDD5F3", "#8266ae"],
-  ["#d8d8f4", "#9397bb"],
+  ["#b2b2b2", "#686868"],
+  ["#cacaca", "#787878"],
+  ["#dddddd", "#808080"],
+  ["#dedede", "#999999"],
 ] as const;
 
 function random(seed: number) {

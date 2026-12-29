@@ -1,12 +1,19 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 // Text Vanish motion reference: https://codepen.io/garena-tw-eng/pen/ExpGPaW
 export default function VanishingName({ name }: { name: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
+  const [fontReady, setFontReady] = useState(false);
+
   useEffect(() => {
+    document.fonts.load("700 100px Orbitron").catch(() => []).then(() => setFontReady(true));
+  }, []);
+
+  useEffect(() => {
+    if (!fontReady) return;
     const canvas = ref.current!;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
@@ -20,8 +27,8 @@ export default function VanishingName({ name }: { name: string }) {
     if (!ink) return;
     const color = getComputedStyle(canvas).color;
     ink.fillStyle = color;
-    ink.font = "bold 100px Arial";
-    ink.font = `bold ${100 * width * .91 / ink.measureText(name).width}px Arial`;
+    ink.font = "700 100px Orbitron, Arial";
+    ink.font = `700 ${100 * width * .91 / ink.measureText(name).width}px Orbitron, Arial`;
     ink.textAlign = "center";
     ink.textBaseline = "middle";
     ink.fillText(name, width / 2, height / 2);
@@ -36,17 +43,18 @@ export default function VanishingName({ name }: { name: string }) {
     // Read the glyph mask once. Only simulate pixels at the dissolving edge.
     const columns: number[][] = [];
     const dust: { x: number; y: number; size: number }[] = [];
+    const sweep = 4; // pixels per 60 Hz simulation step
     let visible = false, frame = 0, tick = 0, last = 0;
     function advance() {
       tick++;
       if (tick < 120) return;
-      const x = Math.round(width * .045) + (tick - 120) * 2;
-      if (x > width + 60) {
+      const x = Math.round(width * .045) + (tick - 120) * sweep;
+      if (x > width + 140) {
         tick = 0;
         dust.length = 0;
         return;
       }
-      for (let i = x; i < x + 2; i++) {
+      for (let i = x; i < x + sweep; i++) {
         for (const y of columns[i] ?? []) dust.push({ x: i, y, size: 1 });
       }
       for (let i = dust.length - 1; i >= 0; i--) {
@@ -67,7 +75,7 @@ export default function VanishingName({ name }: { name: string }) {
         for (let i = 0; i < steps; i++) advance();
         if (tick < steps) paint();
         if (tick >= 120) {
-          const edge = Math.min(width, Math.round(width * .045) + (tick - 119) * 2);
+          const edge = Math.min(width, Math.round(width * .045) + (tick - 119) * sweep);
           ctx!.clearRect(0, 0, edge, height);
           for (const p of dust) {
             if (p.x < edge) ctx!.fillRect(p.x, p.y, 1 + p.size, 1 + p.size);
@@ -110,7 +118,7 @@ export default function VanishingName({ name }: { name: string }) {
       pause?.removeEventListener("change", sync);
       reduced.removeEventListener("change", sync);
     };
-  }, [name]);
+  }, [name, fontReady]);
 
   return (
     <div className="af-vanish" dir="ltr" lang="en" aria-hidden="true">

@@ -276,14 +276,22 @@
 .ahmad-footer .af-socials .profile-link svg:last-child { display: none; }
 .ahmad-footer .af-socials .profile-link:hover { color: var(--af-accent); border-color: var(--af-accent); background: #c6ff3909; }
 
+@font-face {
+  font-family: Orbitron;
+  src: url("./fonts/Orbitron.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
 .af-vanish {
   position: relative;
-  background: #c7f900;
-  color: #141c10;
+  background: #171d17;
+  border-top: 3px solid #c7f900;
+  color: white;
   text-align: center;
 }
+.af-vanish canvas, .af-vanish span { opacity: .7; }
 .af-vanish canvas { width: 100%; height: auto; display: block; }
-.af-vanish span { position: absolute; inset: 0; font: bold 5vw/12.5vw Arial, sans-serif; }
+.af-vanish span { position: absolute; inset: 0; font: 700 4.65vw/12.5vw Orbitron, Arial, sans-serif; }
 .af-vanish canvas[data-ready] + span { display: none; }
 
 @media (max-width: 1100px) {
