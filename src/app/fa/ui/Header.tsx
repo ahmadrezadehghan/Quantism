@@ -31,6 +31,12 @@ export default function Header() {
       frame = 0;
       const bottom = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 3;
       const current = sections.filter(section => section.getBoundingClientRect().top <= Math.max(128, innerHeight * 0.32)).pop();
+      // Keep the fixed navigation above the footer instead of covering its links.
+      const footerTop = sections[sections.length - 1].getBoundingClientRect().top;
+      if (header.current) {
+        const shift = Math.min(0, footerTop - header.current.offsetHeight - header.current.offsetTop);
+        header.current.style.translate = shift ? `0 ${shift}px` : "";
+      }
       setActive(bottom ? "contact" : (current?.id ?? "top"));
     }
     function schedule() {

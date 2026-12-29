@@ -1,5 +1,4 @@
 import VanishingName from "@/components/VanishingName";
-import type { CSSProperties } from "react";
 import { ArrowUp, ArrowUpRight, GraduationCap } from "lucide-react";
 import { education, profile, profiles } from "../content";
 import CopyEmail from "./CopyEmail";
@@ -59,38 +58,9 @@ const groups: { title: string; links: FooterLink[] }[] = [
   },
 ];
 
-// Seeded positioning keeps the first render identical on server and client.
-function fraction(seed: number) {
-  const n = Math.sin(seed * 78.233 + 12.9898) * 43758.5453;
-  return n - Math.floor(n);
-}
-
-function ParticleTransition() {
-  return (
-    <div className="af-particle-field" aria-hidden="true">
-      {[0, 1, 2].map(layer => (
-        <div className={`af-particle-layer af-particle-layer--${layer}`} key={layer}>
-          {Array.from({ length: 54 }, (_, i) => {
-            const seed = layer * 54 + i + 1;
-            const style = {
-              "--af-x": `${(fraction(seed * 3) * 100).toFixed(3)}%`,
-              "--af-y": `${(100 - Math.pow(fraction(seed * 3 + 1), 2) * 86).toFixed(3)}%`,
-              "--af-size": `${(1 + fraction(seed * 3 + 2) * 2.8).toFixed(2)}px`,
-              "--af-opacity": (0.15 + fraction(seed * 7) * 0.46).toFixed(2),
-            } as CSSProperties;
-            return <i key={i} className={seed % 11 === 0 ? "af-particle-accent" : undefined} style={style} />;
-          })}
-        </div>
-      ))}
-    </div>
-  );
-}
-
 export default function Footer() {
   return (
-    <footer id="contact" aria-labelledby="contact-title" className="ahmad-footer">
-      <ParticleTransition />
-
+    <footer id="contact" aria-labelledby="contact-title" className="fa-footer">
       <div className="af-body">
         <div className="af-shell">
           <div className="af-intro">
@@ -137,21 +107,25 @@ export default function Footer() {
             </div>
 
             <nav className="af-nav" aria-label="پیوندهای پایین صفحه">
-              {groups.map(({ title, links }) => (
-                <div className="af-nav-group" key={title}>
-                  <h3 className="af-label">{title}</h3>
-                  <ul>
-                    {links.map(({ label, href, external, download }) => (
-                      <li key={label}>
-                        <a data-cursor-label="ببینید" href={href} target={external ? "_blank" : undefined}
-                          rel={external ? "noopener noreferrer" : undefined}
-                          download={download || undefined}>
-                          {label}
-                          {external && <ArrowUpRight size={13} aria-hidden="true" />}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
+              {[groups.slice(0, 3), groups.slice(3)].map(row => (
+                <div className="af-row" key={row[0].title}>
+                  {row.map(({ title, links }) => (
+                    <div className="af-nav-group" key={title}>
+                      <h3 className="af-label">{title}</h3>
+                      <ul>
+                        {links.map(({ label, href, external, download }) => (
+                          <li key={label}>
+                            <a data-cursor-label="ببینید" href={href} target={external ? "_blank" : undefined}
+                              rel={external ? "noopener noreferrer" : undefined}
+                              download={download || undefined}>
+                              {label}
+                              {external && <ArrowUpRight size={13} aria-hidden="true" />}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
                 </div>
               ))}
             </nav>
@@ -174,7 +148,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <VanishingName name={english.academicName.toUpperCase()} />
+      <VanishingName light name={english.academicName.toUpperCase()} />
     </footer>
   );
 }

@@ -37,7 +37,6 @@ export default function Hero() {
               <span aria-hidden="true" className="signal" />
               <span>مهندسی نرم‌افزار</span><span className="slash">·</span><span>یادگیری ماشین</span><span className="slash">·</span><span>پژوهش</span>
             </p>
-            <p className="hero-promise">از پرسش پژوهشی تا <em>نرم‌افزار کاربردی</em></p>
             <h1 id="name">
               <span className="hero-title-muted">سید احمدرضا دهقانیان</span>
               <span className="hero-title-strong">مهندس نرم‌افزار و</span>
@@ -66,10 +65,6 @@ export default function Hero() {
           </a>
           <div className="location"><MapPin aria-hidden="true" size={15} /> شیراز، ایران <ShirazTime /></div>
         </div>
-      </div>
-      <div className="hero-bottom-ticker" aria-hidden="true">
-        <span>{"مهندسی نرم‌افزار　 · 　یادگیری ماشین　 · 　پژوهش محاسباتی　 · 　".repeat(4)}</span>
-        <span>{"مهندسی نرم‌افزار　 · 　یادگیری ماشین　 · 　پژوهش محاسباتی　 · 　".repeat(4)}</span>
       </div>
     </section>
   );

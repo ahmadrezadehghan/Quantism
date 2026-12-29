@@ -3,14 +3,16 @@
 import { useEffect, useRef, useState } from "react";
 
 // Text Vanish motion reference: https://codepen.io/garena-tw-eng/pen/ExpGPaW
-export default function VanishingName({ name }: { name: string }) {
+export default function VanishingName({ name, light = false }: { name: string; light?: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
+  const weight = light ? 400 : 700;
+  const scale = light ? 3 : 1;
   const [fontReady, setFontReady] = useState(false);
 
   useEffect(() => {
-    document.fonts.load("700 100px Orbitron").catch(() => []).then(() => setFontReady(true));
-  }, []);
+    document.fonts.load(weight + " 100px Orbitron").catch(() => []).then(() => setFontReady(true));
+  }, [weight]);
 
   useEffect(() => {
     if (!fontReady) return;
@@ -19,7 +21,10 @@ export default function VanishingName({ name }: { name: string }) {
     if (!ctx) return;
     const pause = canvas.closest("footer")?.querySelector<HTMLInputElement>(".af-motion-control input");
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-    const { width, height } = canvas;
+    // Keep particle coordinates independent of the high-resolution lettering.
+    const width = canvas.width / scale;
+    const height = canvas.height / scale;
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
     const source = document.createElement("canvas");
     source.width = width;
     source.height = height;
@@ -27,15 +32,22 @@ export default function VanishingName({ name }: { name: string }) {
     if (!ink) return;
     const color = getComputedStyle(canvas).color;
     ink.fillStyle = color;
-    ink.font = "700 100px Orbitron, Arial";
-    ink.font = `700 ${100 * width * .91 / ink.measureText(name).width}px Orbitron, Arial`;
+    ink.font = weight + " 100px Orbitron, Arial";
+    ink.font = `${weight} ${100 * width * (light ? .93 : .91) / ink.measureText(name).width}px Orbitron, Arial`;
     ink.textAlign = "center";
     ink.textBaseline = "middle";
     ink.fillText(name, width / 2, height / 2);
     ctx.fillStyle = color;
     const paint = () => {
       ctx.clearRect(0, 0, width, height);
-      ctx.drawImage(source, 0, 0);
+      if (light) {
+        ctx.font = ink.font;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(name, width / 2, height / 2);
+      } else {
+        ctx.drawImage(source, 0, 0);
+      }
     };
     paint();
     canvas.dataset.ready = "true";
@@ -118,11 +130,11 @@ export default function VanishingName({ name }: { name: string }) {
       pause?.removeEventListener("change", sync);
       reduced.removeEventListener("change", sync);
     };
-  }, [name, fontReady]);
+  }, [name, fontReady, weight, scale, light]);
 
   return (
     <div className="af-vanish" dir="ltr" lang="en" aria-hidden="true">
-      <canvas ref={ref} width={1200} height={150} />
+      <canvas ref={ref} width={1200 * scale} height={(light ? 126 : 150) * scale} />
       <span>{name}</span>
     </div>
   );
