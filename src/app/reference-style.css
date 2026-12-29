@@ -300,21 +300,8 @@ body { color: var(--black); background: var(--paper); }
 }
 
 
-/* Oversized, continuous name marquee inspired by the reference studio footer. */
-.ahmad-footer .af-marquee { background: #c7f900; color: #111; }
-.ahmad-footer .af-marquee::after { background: linear-gradient(90deg, #f7ffe0a8, transparent 13%, transparent 86%, #101111b8); }
-.ahmad-footer .af-marquee-item {
-  background: linear-gradient(90deg, #f5ffd8 0%, #dfff68 18%, #c7f900 40%, #7fae00 68%, #111 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  font-weight: 760;
-  letter-spacing: -.045em;
-  text-transform: uppercase;
-}
 @media (max-width: 560px) {
   .hero-promise { font-size: 10px; }
-  .ahmad-footer .af-marquee-item { font-size: clamp(54px, 15vw, 82px); }
 }
 
 /* Shared, background-free editorial identity rail. Every visible part uses the
@@ -497,8 +484,7 @@ body { color: var(--black); background: var(--paper); }
 /* Pause continuous animations while their containers are outside the viewport. */
 .hero-bottom-ticker.motion-offscreen span,
 .visual-orbit.motion-offscreen,
-.af-particle-field.motion-offscreen .af-particle-layer,
-.af-marquee.motion-offscreen .af-marquee-track { animation-play-state: paused !important; }
+.af-particle-field.motion-offscreen .af-particle-layer { animation-play-state: paused !important; }
 
 /* Founder roles in the biography, using the existing lime accent. */
 .founder-roles { display:flex; flex-wrap:wrap; gap:12px 24px; margin-top:24px; color:#171919; font-size:14px; font-weight:600; }

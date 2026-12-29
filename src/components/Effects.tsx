@@ -35,7 +35,7 @@ export default function Effects() {
     reduced.addEventListener("change", resetScrollEffects);
 
     const decorativeAnimations = Array.from(document.querySelectorAll<HTMLElement>(
-      ".hero-bottom-ticker,.visual-orbit,.af-particle-field,.af-marquee",
+      ".hero-bottom-ticker,.visual-orbit,.af-particle-field",
     ));
     const motionObserver = new IntersectionObserver(entries => {
       for (const entry of entries) entry.target.classList.toggle("motion-offscreen", !entry.isIntersecting);

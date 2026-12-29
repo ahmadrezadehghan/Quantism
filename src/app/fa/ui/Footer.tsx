@@ -1,3 +1,4 @@
+import VanishingName from "@/components/VanishingName";
 import type { CSSProperties } from "react";
 import { ArrowUp, ArrowUpRight, GraduationCap } from "lucide-react";
 import { education, profile, profiles } from "../content";
@@ -173,13 +174,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="af-marquee" aria-hidden="true">
-        <div className="af-marquee-track">
-          {[0, 1].map(copy => (
-            <div className="af-marquee-item" key={copy} dir="ltr" lang="en">{english.academicName.toUpperCase()}</div>
-          ))}
-        </div>
-      </div>
+      <VanishingName name={english.academicName.toUpperCase()} />
     </footer>
   );
 }
